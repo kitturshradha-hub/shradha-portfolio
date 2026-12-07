@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shradha Kittur | Senior Content Writer</title>
+  <meta name="description" content="Portfolio of Shradha Kittur, Senior Content Writer specializing in UX Writing, Conversation Design, and Content Strategy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <script>
+    const PHOTO_CANDIDATES = [
+      "image_34911e.jpg",
+      "profile.jpg",
+      "WhatsApp Image 2026-10-21 at 14.03.18.jpeg",
+      "WhatsApp Image 2026-10-21 at 14.03.18_2.jpeg",
+      "images/profile.jpg"
+    ];
+
+    function handleMainPhotoFallback(imgElement) {
+      const step = parseInt(imgElement.getAttribute("data-step") || "0", 10);
+      if (step < PHOTO_CANDIDATES.length - 1) {
+        const nextStep = step + 1;
+        imgElement.setAttribute("data-step", nextStep);
+        imgElement.src = PHOTO_CANDIDATES[nextStep];
+      } else {
+        imgElement.outerHTML = '<div class="profile-placeholder">SK</div>';
+      }
+    }
+
+    function handleNavPhotoFallback(imgElement) {
+      const step = parseInt(imgElement.getAttribute("data-step") || "0", 10);
+      if (step < PHOTO_CANDIDATES.length - 1) {
+        const nextStep = step + 1;
+        imgElement.setAttribute("data-step", nextStep);
+        imgElement.src = PHOTO_CANDIDATES[nextStep];
+      } else {
+        const container = document.getElementById("nav-monogram");
+        if (container) container.innerHTML = "SK";
+      }
+    }
+
+    function handleSectionImageFallback(imgElement, fallbacks) {
+      const step = parseInt(imgElement.getAttribute("data-step") || "0", 10);
+      if (step < fallbacks.length - 1) {
+        const nextStep = step + 1;
+        imgElement.setAttribute("data-step", nextStep);
+        imgElement.src = fallbacks[nextStep];
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #090d12;
+      --bg-surface: #111722;
+      --bg-surface-elevated: #1a2232;
+      --border: #232d40;
+      --border-subtle: #17202f;
+      --text-main: #f3f6fc;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.14);
+      --accent-hover: #059669;
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --max-width: 1240px;
+      --nav-height: 74px;
+      --radius: 14px;
+      --transition: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      background: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 60%, rgba(37, 99, 235, 0.04) 0%, transparent 50%),
+                  var(--bg);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-align: center;
+      background: transparent;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #041f17;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background-color: #232e43;
+      border-color: #3b4b66;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-glow);
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 18, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      height: var(--nav-height);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-elevated);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .main-wrap {
+      flex: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 1.5rem 6rem;
+    }
+
+    section {
+      padding: 5.5rem 0 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-kicker {
+      font-size: 0.825rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-subline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      line-height: 1.65;
+    }
+
+    .intro-section {
+      padding-top: 5rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .profile-editorial-card {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-editorial-glow {
+      position: absolute;
+      inset: -14px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, transparent 70%);
+      filter: blur(24px);
+      z-index: 1;
+      border-radius: 40px;
+    }
+
+    .profile-slot {
+      position: relative;
+      z-index: 2;
+      width: 320px;
+      height: 430px;
+      border-radius: 160px 160px 28px 28px;
+      background-color: var(--bg-surface);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .profile-slot:hover img {
+      transform: scale(1.03);
+    }
+
+    .profile-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: linear-gradient(135deg, var(--bg-surface-elevated), var(--bg-surface));
+    }
+
+    .intro-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .intro-name {
+      font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .intro-designation {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: -0.5rem;
+    }
+
+    .intro-subline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .intro-bio {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      max-width: 800px;
+      line-height: 1.65;
+    }
+
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .skills-container {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      max-width: 860px;
+    }
+
+    .skill-chip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+    .skill-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background-color: var(--accent-glow);
+    }
+
+    .featured-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, rgba(26, 34, 50, 0.75), rgba(17, 23, 34, 0.95));
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .featured-card:hover {
+      transform: translateY(-4px);
+      border-color: #3b4b66;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .featured-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .featured-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .featured-summary {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    .filter-chip {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-chip:hover {
+      color: var(--text-main);
+      background-color: var(--bg-surface);
+    }
+    .filter-chip.active {
+      color: #ffffff;
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .filter-note {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: -1.5rem 0 2rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-surface);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .project-card.clickable {
+      cursor: pointer;
+    }
+    .project-card.clickable:hover {
+      transform: translateY(-5px);
+      border-color: #3b4b66;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+    .project-card.clickable:hover .card-thumb-title {
+      color: var(--accent);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, rgba(26, 34, 50, 0.9), rgba(17, 23, 34, 0.9));
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-thumb-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      transition: color var(--transition);
+    }
+
+    .card-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .meta-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background-color: var(--bg-surface-elevated);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .card-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.875rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .badge-in-progress {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-pill {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .empty-state {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      grid-column: 1 / -1;
+    }
+
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .experience-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .experience-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b4b66;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-role {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .exp-dates {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-company {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .exp-body {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .meta-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 1.05rem;
+    }
+
+    .meta-line strong {
+      color: var(--text-main);
+    }
+
+    .contact-card {
+      background: linear-gradient(180deg, var(--bg-surface-elevated), var(--bg-surface));
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: 4rem 2.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-card p {
+      max-width: 600px;
+      font-size: 1.25rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      margin: 2rem 0;
+    }
+
+    .carousel-outer {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .carousel-outer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 70px;
+      background: linear-gradient(to right, rgba(9, 13, 18, 0), var(--bg));
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 1rem 4rem 1.5rem 0.5rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-card {
+      flex: 0 0 clamp(340px, 85vw, 500px);
+      scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: all var(--transition);
+    }
+    .carousel-card:hover {
+      transform: translateY(-4px);
+      border-color: #3b4b66;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .carousel-progress-track {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-surface-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 1rem;
+    }
+
+    .carousel-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.15s ease-out;
+    }
+
+    .carousel-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .carousel-btn:hover:not(:disabled) {
+      background: var(--bg-surface-elevated);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .carousel-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .case-study-hero {
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .cs-headline {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin: 1rem 0;
+      letter-spacing: -0.03em;
+    }
+
+    .cs-intro {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      max-width: 880px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .cs-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .cs-tags strong {
+      color: var(--text-main);
+    }
+
+    .subnav-sticky {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 90;
+      background: rgba(9, 13, 18, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -1.5rem 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .subnav-track {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 0;
+    }
+    .subnav-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subnav-item {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding: 0.4rem 0;
+      position: relative;
+    }
+    .subnav-item.active {
+      color: var(--text-main);
+    }
+    .subnav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.75rem;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .tile-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .highlight-note {
+      background: var(--bg-surface-elevated);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .insight-line {
+      background: var(--accent-glow);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--text-main);
+      padding: 0.95rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    .insight-line strong {
+      color: var(--accent);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .process-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #041f17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .decision-pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .decision-page-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 1.2);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .decision-page-card:hover {
+      transform: translateY(-4px);
+      border-color: #3b4b66;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .page-preview-window {
+      width: 100%;
+      height: 380px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page-preview-window img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .decision-page-card:hover .page-preview-window img {
+      transform: scale(1.02);
+    }
+
+    .page-preview-window::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(9, 13, 18, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    .page-preview-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 2;
+      background: rgba(17, 23, 34, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .page-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(5, 8, 12, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      flex-direction: column;
+    }
+    .page-modal.active {
+      display: flex;
+    }
+
+    .page-modal-bar {
+      height: 64px;
+      background: rgba(17, 23, 34, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 310;
+    }
+
+    .page-modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .page-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-btn {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all var(--transition);
+    }
+    .modal-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .modal-close-btn:hover {
+      background: #2a374f;
+    }
+
+    .page-modal-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      cursor: zoom-in;
+    }
+    .page-modal-scroll.is-zoomed {
+      cursor: zoom-out;
+      overflow-x: auto;
+    }
+
+    .page-modal-img {
+      width: 100%;
+      max-width: 1100px;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      transition: max-width 0.25s ease;
+    }
+    .page-modal-scroll.is-zoomed .page-modal-img {
+      max-width: 1700px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .project-card.clickable:hover,
+      .featured-card:hover,
+      .carousel-card:hover,
+      .btn:hover {
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .intro-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .profile-editorial-card {
+        margin: 0 auto;
+      }
+      .profile-slot {
+        width: 260px;
+        height: 350px;
+      }
+      .intro-actions {
+        justify-content: center;
+      }
+      .skills-container {
+        justify-content: center;
+      }
+      .featured-card {
+        grid-template-columns: 1fr;
+        padding: 2.25rem;
+      }
+      .decision-pages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      body {
+        font-size: 17px;
+      }
+      p {
+        font-size: 1.05rem;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-thumb {
+        height: 130px;
+      }
+      .page-preview-window {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="#/" class="nav-brand" aria-label="Home">
+        <div class="monogram" id="nav-monogram">
+          <img src="profile.jpg" alt="Shradha Kittur" onerror="handleNavPhotoFallback(this)">
+        </div>
+        <span>Shradha Kittur</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="app" class="main-wrap"></main>
+
+  <div class="page-modal" id="page-modal" role="dialog" aria-modal="true" aria-label="Full Page Design Preview">
+    <div class="page-modal-bar">
+      <div class="page-modal-title">
+        <span id="modal-page-label">Page Design</span>
+      </div>
+      <div class="page-modal-actions">
+        <button class="modal-btn" id="modal-zoom-btn" onclick="toggleModalZoom()">Toggle 100% Zoom</button>
+        <button class="modal-btn" id="modal-tab-btn" onclick="openOriginalImageTab()">Open original</button>
+        <button class="modal-close-btn" onclick="closePageModal()" aria-label="Close modal">&times;</button>
+      </div>
+    </div>
+    <div class="page-modal-scroll" id="page-modal-scroll" onclick="toggleModalZoom()">
+      <img src="" alt="Full page layout" class="page-modal-img" id="page-modal-img">
+    </div>
+  </div>
+
+  <script>
+    let currentModalImageSrc = "";
+
+    function openPageModal(src, label) {
+      currentModalImageSrc = src;
+      const modal = document.getElementById("page-modal");
+      const img = document.getElementById("page-modal-img");
+      const title = document.getElementById("modal-page-label");
+      const scrollWrap = document.getElementById("page-modal-scroll");
+
+      img.src = src;
+      img.alt = label;
+      title.textContent = label;
+      scrollWrap.classList.remove("is-zoomed");
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePageModal() {
+      const modal = document.getElementById("page-modal");
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function toggleModalZoom() {
+      const scrollWrap = document.getElementById("page-modal-scroll");
+      scrollWrap.classList.toggle("is-zoomed");
+    }
+
+    function openOriginalImageTab() {
+      if (currentModalImageSrc) {
+        window.open(currentModalImageSrc, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePageModal();
+    });
+
+    const PROFILE = {
+      name: "Shradha Kittur",
+      designation: "Senior Content Writer",
+      subline: "UX Writing, Conversation Design, Content Strategy",
+      bio: "Content professional with 7+ years of experience spanning UX writing, conversation design, user documentation, social media strategy, and copywriting. Skilled at blending creative storytelling with technical clarity, designing scalable content systems, and driving measurable engagement across platforms. Experienced in collaborating with global teams to deliver user-centric, brand-aligned content.",
+      skills: [
+        "UX Writing and Microcopy",
+        "End-user Documentation (User Manuals)",
+        "Conversation Design (Chatbots, Sales Bot Flows)",
+        "Content Strategy and Marketing Copy",
+        "Social Media Strategy and Community Growth",
+        "Brand Voice Development and Style Guides",
+        "Information Architecture and Content Structuring"
+      ],
+      education: "M.Com (First Class), Mumbai University, 2018. B.Com (70.64%), S.I.E.S. College of Commerce and Economics, 2016.",
+      languages: "English, Hindi, Marathi, Kannada.",
+      contactEmail: "kitturshradha02@gmail.com",
+      linkedinUrl: "https://www.linkedin.com/in/shradha-kittur-8a322314b"
+    };
+
+    const EXPERIENCE = [
+      {
+        role: "Senior Content Writer",
+        company: "Lollypop Design Studio",
+        dates: "Nov 2023 to Present",
+        body: "Created website content, UX content, information architecture (IA), and content strategy for brands including Genzeon, JSW, Asper, Blazeup, and Terralogic, across B2B, SaaS, healthcare, education, and technology. Developed user manuals and UX content for a global school management platform. Established scalable content structures and style guides to maintain consistency across digital experiences."
+      },
+      {
+        role: "Senior Content Writer, then Associate Lead for Content and Marketing",
+        company: "Oriserve",
+        dates: "Jan 2022 to Jul 2023",
+        body: "Designed conversational UX flows for sales chatbots and brand bot responses for Bajaj, TVS, and ICICI Bank. Maintained voice and tone consistency across all content and conversation flows. Led content marketing for Orimon.ai (awarded #1 on Product Hunt) and oversaw LinkedIn social media strategy that gained 10,000+ followers."
+      },
+      {
+        role: "Senior Content Writer",
+        company: "The Butterfly Effect Studio",
+        dates: "Mar 2020 to Jan 2022",
+        body: "Led social media strategy, campaigns, contests, and content calendars. Created website content, emailers, marketing collaterals, and collaborated with SEO teams to deliver keyword-optimized blogs and on-page content."
+      },
+      {
+        role: "Junior Content Writer",
+        company: "Web Dakaar Digital Consultancy",
+        dates: "Nov 2018 to Dec 2019",
+        body: "Produced social media calendars and campaign content aligned with brand strategy. Conducted competitor and market research to strengthen messaging."
+      },
+      {
+        role: "Digital Marketing Intern",
+        company: "DigiChefs",
+        dates: "Oct 2017 to Apr 2018",
+        body: "Assisted in campaign ideation, copywriting, and reporting across digital platforms."
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        id: "jsw-ampstar",
+        title: "JSW Ampstar",
+        category: "Websites",
+        tag: "Electric mobility",
+        summary: "Website content strategy and copy for a born-EV commercial vehicle brand.",
+        type: "case-study",
+        url: "#/work/jsw-ampstar",
+        status: "",
+        featured: true
+      },
+      {
+        id: "asper",
+        title: "Asper.ai",
+        category: "Websites",
+        tag: "Enterprise AI Platform",
+        summary: "Repositioning a Fractal company from planning software to an Agentic Growth AI Platform for consumer enterprises.",
+        type: "case-study",
+        url: "#/work/asper",
+        status: "",
+        featured: true
+      },
+      {
+        id: "blazeup",
+        title: "Blazeup",
+        category: "Websites",
+        tag: "AI platform",
+        summary: "Homepage and agents page copy for an AI platform that runs HR, finance, IT, CRM and projects from one place.",
+        type: "link",
+        url: "https://www.blazeup.ai",
+        status: "",
+        featured: false
+      },
+      {
+        id: "genzeon",
+        title: "Genzeon",
+        category: "Websites",
+        tag: "Healthcare AI",
+        summary: "Website copy for a healthcare AI and automation company serving payers, providers and health tech.",
+        type: "link",
+        url: "https://genzeon.com",
+        status: "",
+        featured: false
+      },
+      {
+        id: "terralogic",
+        title: "Terralogic",
+        category: "Websites",
+        tag: "Software Engineering Services",
+        summary: "Custom software development, DevOps automation and system engineering services copy for enterprise scale.",
+        type: "link",
+        url: "https://terralogic.com/software-services/",
+        status: "",
+        featured: false
+      },
+      {
+        id: "lollypop-spot",
+        title: "Lollypop Spot",
+        category: "Websites",
+        tag: "AI discoverability",
+        summary: "Landing page copy for a platform that makes B2B businesses visible to AI search.",
+        type: "link",
+        url: "https://spot.lollypop.design",
+        status: "",
+        featured: false
+      },
+      {
+        id: "caramelo",
+        title: "Caramelo",
+        category: "Websites",
+        tag: "Design Studio",
+        summary: "Website copy and content strategy for digital design and branding solutions.",
+        type: "link",
+        url: "https://caramelo.studio/",
+        status: "",
+        featured: false
+      },
+      {
+        id: "tvs-rr310",
+        title: "TVS Apache Series RR310",
+        category: "Conversation Design",
+        tag: "Automobile",
+        summary: "Role: User research, Intent mapping, Working with voice and tone, Writing bot messages and responses.",
+        type: "doc",
+        url: "https://docs.google.com/spreadsheets/d/1tZvuk49eqVlyTg3csJABz9KlORjhExm7/edit?usp=sharing&ouid=110291902485077347993&rtpof=true&sd=true",
+        status: "",
+        featured: false
+      },
+      {
+        id: "tvs-rtr200",
+        title: "TVS Apache Series RTR200",
+        category: "Conversation Design",
+        tag: "Automobile",
+        summary: "Role: User research, Intent mapping, Working with voice and tone, Writing bot messages and responses.",
+        type: "doc",
+        url: "https://docs.google.com/spreadsheets/d/1PF0bUbsJUc9R03nOTRlvuzsOqPxizBpN/edit?usp=sharing&ouid=110291902485077347993&rtpof=true&sd=true",
+        status: "",
+        featured: false
+      },
+      {
+        id: "bajaj-umbrella",
+        title: "Bajaj Umbrella Bot",
+        category: "Conversation Design",
+        tag: "Automobile",
+        summary: "Role: User research, Intent mapping, Working with voice and tone, Writing bot messages and responses.",
+        type: "doc",
+        url: "https://docs.google.com/spreadsheets/d/1Uvk6ilBCNNBSte4fi8oPoPlL_urKS6bg/edit?usp=sharing&ouid=110291902485077347993&rtpof=true&sd=true",
+        status: "",
+        featured: false
+      },
+      {
+        id: "flynas",
+        title: "Flynas",
+        category: "Conversation Design",
+        tag: "Saudi Airlines Co.",
+        summary: "Role: Designing conversational flow, Writing bot messages and responses, Working with voice and tone.",
+        type: "doc",
+        url: "https://miro.com/app/board/uXjVMvPcxnc=/?share_link_id=329216642283",
+        status: "",
+        featured: false
+      },
+      {
+        id: "giis",
+        title: "GIIS",
+        category: "User Manuals",
+        tag: "Global Indian International School",
+        summary: "Task-oriented user documentation deployed across 64 campuses in 11 countries for teachers, principals, staff, parents and students.",
+        type: "case-study",
+        url: "#/work/giis",
+        status: "",
+        featured: false
+      }
+    ];
+
+    const GIIS_CASE_STUDY = {
+      hero: {
+        kicker: "Global Education Platform Documentation",
+        headline: "Scaling Multi-Role User Documentation for a Global School Network",
+        intro: "How I structured, authored and delivered comprehensive user manuals for a unified school management platform, serving global campuses, academic leaders, teachers, students and parents.",
+        metrics: [
+          { value: "64", label: "Campuses Across 11 Countries" },
+          { value: "31,000+", label: "Students Across 70+ Nationalities" },
+          { value: "5", label: "Distinct User Roles Documented" }
+        ]
+      },
+      workflow: [
+        {
+          num: 1,
+          title: "Client alignment on information architecture and document taxonomy",
+          text: "Partnered directly with client teams to establish clear content hierarchies, standard naming conventions, and modular structures across all enterprise modules."
+        },
+        {
+          num: 2,
+          title: "Knowledge transfer calls with engineering and product design",
+          text: "Joined detailed technical walk-throughs with developers and UX designers as modules reached dev staging or completed client UI sign-off."
+        },
+        {
+          num: 3,
+          title: "Deconstructing modules and sub-modules into isolated user paths",
+          text: "Broke down complex multi-step workflows, system configurations, and permissions into clear, predictable action steps."
+        },
+        {
+          num: 4,
+          title: "Drafting task-oriented articles written from each persona's mental model",
+          text: "Wrote role-specific instructions tailored to the distinct operational needs of teachers, heads of department, principals, parents, and students."
+        }
+      ],
+      sample: {
+        module: "SmartBloom Behaviour Counselling Module",
+        role: "Teacher, Counsellor, Principal, Parent and Student Roles",
+        title: "End-to-End Counselling and Case Action Workflows",
+        summary: "Complete task flows covering configuration, analytics tracking, case requests, student consent, parent permissions, session summaries and escalations.",
+        fileUrl: "SmartBloom_Behaviour Counselling_Articles-compressed.pdf"
+      }
+    };
+
+    const ASPER_CASE_STUDY = {
+      hero: {
+        kicker: "Enterprise positioning, website architecture and copy",
+        headline: "Moving from commercial planning to the operating system for consumer goods.",
+        intro: "How I turned scattered sales decks, internal transcripts and an evolving product narrative into a unified website structure and launch-ready copy for Fractal's growth AI enterprise platform.",
+        role: "Senior Content Writer (Information Architecture, Style Guide and Website Copy)",
+        client: "Asper.ai, a Fractal company",
+        domain: "Enterprise CPG and Retail AI",
+        liveUrl: "https://www.asper.ai/"
+      },
+      brief: {
+        tiles: [
+          {
+            title: "The client",
+            text: "Asper.ai, a Fractal company building a commercial growth AI platform that unifies Revenue Growth Management, data infrastructure, and trade promotion optimization for consumer goods leaders."
+          },
+          {
+            title: "The repositioning shift",
+            text: "The previous messaging focused almost entirely on traditional commercial planning. The platform had evolved into an Agentic AI engine and a complete commercial operating system, requiring a complete verbal overhaul."
+          },
+          {
+            title: "The scattered inputs",
+            text: "Source material was scattered across video walkthroughs, internal pitch decks, webinar recordings, and confidential sales battlecards. Every claim had to be audited and filtered for public release."
+          },
+          {
+            title: "The delivered scope",
+            text: "Structured and wrote the content for the entire website and an AI Info hub tailored for search and generative answer engines."
+          }
+        ],
+        highlight: "I led the information architecture overhaul, conducted the source claim audit, co-developed the content style guide, and authored the site copy to align with executive leadership milestones."
+      },
+      narrative: {
+        subline: "Six key structural shifts that shaped the narrative from internal sales materials to an enterprise public site.",
+        cards: [
+          {
+            num: 1,
+            title: "Clean rewrite over retrofitting",
+            pointers: [
+              "Avoided patching legacy commercial planning paragraphs.",
+              "Treated the core product narrative as the spine of the site, preserving verified proof points like 20+ enterprise customers and $100B+ commercial revenue managed."
+            ],
+            meaning: "Built an authoritative enterprise narrative instead of patchwork feature lists."
+          },
+          {
+            num: 2,
+            title: "Restructuring overlapping architecture",
+            pointers: [
+              "Retired overlapping buckets like Technology & Vision.",
+              "Established clear top-level paths for Solutions, Use Cases, Industries, and an AI Philosophy hub.",
+              "Expanded Solutions into Agentic RGM, Data Platform, TPO, and Demand Intelligence."
+            ],
+            meaning: "Gave enterprise buyers an immediate path based on their specific business problem."
+          },
+          {
+            num: 3,
+            title: "Three-beat narrative rhythm",
+            pointers: [
+              "Structured sections around pressure, gap, and resolution.",
+              "Merged overlapping topics such as shelf pressure with RGM execution gaps.",
+              "Flow chains created per page to guide technical and commercial leaders alike."
+            ],
+            meaning: "Every section earns its place by answering what happens next."
+          },
+          {
+            num: 4,
+            title: "Web-native readability over whitepapers",
+            pointers: [
+              "Replaced dense paragraphs with crisp headlines, short framing context, and punchy anchor lines.",
+              "Tested pointers against specificity: cut vague verbs in favor of provable capabilities.",
+              "Hero designed purely for strategic positioning, allowing the story to unfold in section two."
+            ],
+            meaning: "Executive-level readability that can be skimmed in thirty seconds or read in detail."
+          },
+          {
+            num: 5,
+            title: "Positive commercial framing",
+            pointers: [
+              "Client-led rule: focus on opportunity rather than legacy blame.",
+              "Shifted closing sections and Why Asper from fear of missing out to proactive capability.",
+              "Consistently reinforced human-agent partnership."
+            ],
+            meaning: "Speaks to commercial leaders with optimism, precision, and confidence."
+          },
+          {
+            num: 6,
+            title: "Separating narrative from keyword density",
+            pointers: [
+              "Protected the homepage as a pure, high-level strategic narrative.",
+              "Channelled commercial search keywords into dedicated solution pages and knowledge hubs.",
+              "Distinguished content focus (commercial planning) from audience (consumer goods enterprises)."
+            ],
+            meaning: "High-level authority on the front door, search depth in the product branches."
+          }
+        ]
+      },
+      voice: {
+        subline: "Content style guide created for Asper.ai. Every page and FAQ set was written against these standards.",
+        cards: [
+          {
+            title: "Voice and Tone",
+            text: "Authoritative without sounding academic. Assured and forward-looking in platform positioning, clear and measurable when explaining data pipelines, and practical in operational use cases."
+          },
+          {
+            title: "Brand Personality",
+            text: "Strategically Bold: challenges legacy planning models with practical enterprise rigor. Technically Grounded: explains agentic workflows through real commercial outcomes rather than AI hype. Calmly Authoritative: speaks directly to executive leaders managing billions in retail volume."
+          },
+          {
+            title: "Precision Over Jargon",
+            text: "Cut vague verbs and passive declarations. Every capability statement must be capable of being audited as true or false. Understate and overdeliver."
+          },
+          {
+            title: "Human Direction, Agentic Execution",
+            text: "Position human leaders as the strategists and autonomous agents as the precision engine. Use the anchor line: Humans set direction. Agents drive precision."
+          },
+          {
+            title: "Positive Enterprise Framing",
+            text: "Frame industry shifts through opportunity and immediate capability rather than anxiety or legacy shortcomings. Technology should feel like an enabler, not an indictment."
+          },
+          {
+            title: "Enterprise Governance",
+            text: "Keep competitor names, internal sales metrics, pipeline numbers, valuation talk, and named individuals from external firms off public pages. Public copy must remain publishable, credible, and compliant."
+          }
+        ],
+        caption: "The style guide also governed SEO schema, event page templates, and an AI Info knowledge hub built for answer engines."
+      },
+      decisions: {
+        subline: "Complete live homepage layout and the strategic takeaways behind the sections.",
+        page: {
+          id: "asper-home-design",
+          title: "Asper.ai Homepage: The Agentic RGM Platform for CPG",
+          subtitle: "Launch design introducing autonomous AI agents, shelf-level growth, and the unified growth system.",
+          liveUrl: "https://www.asper.ai/",
+          insight: "The homepage opens with bold category positioning: The Agentic RGM Platform for CPG, turning complex commercial decisions into competitive advantage. The narrative immediately pivots to Growth Is Decided at the Shelf, breaking down the six structural pressures enterprise teams face before presenting the coordinated AI growth system.",
+          tags: ["Strategically Bold", "Technically Grounded", "Human Direction, Agentic Execution"]
+        }
+      },
+      impact: {
+        subline: "Strategic objectives this repositioning was engineered to achieve.",
+        cards: [
+          "Establishes immediate category leadership as the first purpose-built Agentic RGM platform for consumer enterprises.",
+          "Replaces fragmented internal sales terminology with a unified, public-safe vocabulary across all platform branches.",
+          "Prepares the digital infrastructure for answer engine optimization (AEO/GEO) through structured AI knowledge hubs."
+        ]
+      }
+    };
+
+    const JSW_CASE_STUDY = {
+      hero: {
+        kicker: "Website content strategy and copy",
+        headline: "India born-EV mobility from the ground up.",
+        intro: "How I drove discovery insights and co-created the brand voice framework to deliver launch-ready website copy for India's newest commercial EV brand.",
+        role: "Senior Content Writer (Discovery, Style Guide & Website Copy)",
+        studio: "Lollypop Design Studio",
+        market: "India",
+        liveUrl: "https://ampstar.in"
+      },
+      brief: {
+        tiles: [
+          {
+            title: "The client",
+            text: "Ampstar, JSW Group's born-EV maker of electric buses and trucks, designed as EVs from day one, not converted from diesel."
+          },
+          {
+            title: "The goal",
+            text: "Build credibility and qualified early interest ahead of launch. A brand awareness launch, not a sales push. Pricing, TCO, financing and subsidies stayed out of Phase 1."
+          },
+          {
+            title: "The readers",
+            text: "Five audiences on one site, from corporate buyers and fleet operators to government bodies and ecosystem partners."
+          },
+          {
+            title: "The real challenge",
+            text: "Earn trust with five very different readers by anchoring early discovery findings into a unified verbal identity without diluting either."
+          }
+        ],
+        highlight: "My role began early in discovery. I collaborated directly with the client to deconstruct stakeholder needs, co-create the content style guide, and author every line of copy across the site."
+      },
+      discovery: {
+        subline: "Seven findings from our discovery research. Each one directly shaped the site architecture and copy.",
+        cards: [
+          {
+            num: 1,
+            title: "The job",
+            pointers: [
+              "Born-EV from day one.",
+              "Backed by JSW group capital, Pune R&D and large-scale manufacturing.",
+              "Phase 1 is a brand awareness launch, not a product or commerce launch.",
+              "Pricing, TCO, financing and subsidies stay out."
+            ],
+            meaning: "Earn trust and invite enquiries. Never sell."
+          },
+          {
+            num: 2,
+            title: "The positioning",
+            pointers: [
+              "Commercial value first, with sustainability as the baseline.",
+              "Born-EV innovation with JSW's might behind it.",
+              "The all-in partner for the Bold.",
+              "Four pillars: JSW Scale, EV-First Innovation, Operator Value, Long-Term Partnership."
+            ],
+            meaning: "The four pillars became the spine of the homepage."
+          },
+          {
+            num: 3,
+            title: "The big idea",
+            pointers: [
+              "The lead pillar is Eco Mobility, an end-to-end fleet solution that covers charging, maintenance and telematics.",
+              "Proof points: a 10-year AMC, 7-minute battery swapping with 150+150 km range, and a unified telematics and safety platform.",
+              "The recommendation: lead with Eco Mobility as the umbrella and nest everything else beneath it."
+            ],
+            meaning: "One claim no rival can make, instead of four equal tiles."
+          },
+          {
+            num: 4,
+            title: "The crowd",
+            pointers: [
+              "Five audiences, one objective: help every stakeholder understand Ampstar and take the next step.",
+              "Corporate buyers drive demand, fleet operators are the primary buyers, small transporters are emerging, government bodies validate, and ecosystem partners signal fundability.",
+              "No competitor speaks well to more than one or two of them."
+            ],
+            meaning: "Every audience needed a doorway."
+          },
+          {
+            num: 5,
+            title: "The people",
+            pointers: [
+              "The ESG-driven load provider needs proof that Ampstar is real and backed by JSW.",
+              "The fleet operator asks whether it will run a 300 km route and who fixes it when it breaks.",
+              "The small fleet operator needs plain-language reassurance.",
+              "The validator needs certifications, the plant story and a clear entry point."
+            ],
+            meaning: "The fleet operator's two questions shaped the reassurance copy."
+          },
+          {
+            num: 6,
+            title: "The gap",
+            pointers: [
+              "Most Indian competitors use their sites mainly for government tenders, leaving brand storytelling wide open.",
+              "Global peers are a decade ahead on messaging and polish.",
+              "The ownable position: EV-native engineering, JSW scale, end-to-end mobility and battery swapping in one story.",
+              "JSW technology was already proven across the group's steel and cement operations."
+            ],
+            meaning: "An opening for a brand that tells a real story."
+          },
+          {
+            num: 7,
+            title: "The map",
+            pointers: [
+              "Five top-level items plus a persistent Enquire button.",
+              "The structure holds from launch through Phase 3, with depth added inside the branches, never beside them.",
+              "17 of 36 planned pages and sections were live at launch."
+            ],
+            meaning: "The homepage had one job, to build trust fast. Detailed specs sit deeper in the site."
+          }
+        ]
+      },
+      voice: {
+        subline: "Content style guide created in close collaboration with the client. Every section was written against these standards.",
+        cards: [
+          {
+            title: "Voice and Tone",
+            text: "In a crowded market, a consistent verbal identity is how a brand becomes recognisable and easy to understand. Voice is the constant personality. Tone changes with the audience and the moment: optimistic and inspiring in brand campaigns, clear and assured when explaining products, calm and solution-led in service communication."
+          },
+          {
+            title: "Brand personality",
+            text: "Irrepressibly Optimistic: looks for what is possible and focuses on progress and small wins. Boldly Innovative: turns new ideas into practical solutions and rethinks the obvious. Warmly Empathetic: listens first and acknowledges real-world pressures without blame. Calmly Reassuring: steady and composed, and makes big decisions feel manageable."
+          },
+          {
+            title: "Always Forward",
+            text: "Optimism is the default setting. Frame challenges as opportunities already being solved. Use forward-looking verbs. Open with the benefit, not the problem."
+          },
+          {
+            title: "Human at the Wheel",
+            text: "Technology should feel like a helper, not a lecturer. Explain features through lived experience. Use everyday words. Write as you would speak to a curious friend."
+          },
+          {
+            title: "Quiet Confidence",
+            text: "Bold does not mean loud. Avoid superlatives unless provable. Use short sentences and active voice. Understate and overdeliver."
+          },
+          {
+            title: "Partners in Motion",
+            text: "The customer is the hero and the brand is the co-pilot. Use you more than we. Acknowledge the emotional side of switching to electric. Show partnership through tone, not declarations."
+          },
+          {
+            title: "Do and Don't",
+            text: "Do: forward-looking verbs, lived-experience language, understated confidence, you over we. Don't: hedging or apologetic language, jargon-heavy specs, hyperbole, brand-as-hero framing."
+          },
+          {
+            title: "My four-question check",
+            text: "Does it open with the benefit? Does it sound like a helpful friend, not a manual? Could I cut the adjective and keep the fact? Does it say you more than we?"
+          }
+        ],
+        caption: "The framework also includes worked examples across a press release, a hiring post and an internal email."
+      },
+      fullPages: [
+        {
+          id: "home-page-design",
+          title: "Home Page: Complete Launch Design",
+          subtitle: "Long-form editorial narrative for India's born-EV commercial vehicle brand.",
+          liveUrl: "https://ampstar.in/",
+          insight: "The homepage needed to balance five distinct personas from enterprise load providers to fleet owners without fragmented messaging. We anchored the experience with bold engineering authority up front, followed by end-to-end fleet operations and persistent enquiry pathways.",
+          tags: ["Always Forward", "Quiet Confidence", "Partners in Motion", "Human at the Wheel"]
+        },
+        {
+          id: "about-page-design",
+          title: "About Us Page: Purpose and Infrastructure",
+          subtitle: "Foundational trust, 90-acre manufacturing strength, and leadership backing.",
+          liveUrl: "https://ampstar.in/",
+          insight: "To convince commercial buyers to make the electric transition, the About page answers the three critical operator doubts: vehicle performance, long-term battery distance, and dedicated ground support, backed by JSW's proven industrial scale.",
+          tags: ["Quiet Confidence", "Human at the Wheel", "Partners in Motion"]
+        }
+      ],
+      impact: {
+        subline: "Goals this work was built to reach, not claimed results.",
+        cards: [
+          "Builds first-day credibility for a brand-new product line by putting JSW's proven strength up front.",
+          "Gives five different audiences a reason to keep reading on one site without fragmenting the message.",
+          "Applies a formal brand voice framework consistently across every section."
+        ]
+      }
+    };
+
+    let currentFilter = "Websites";
+    let lastHomeScrollPosition = 0;
+
+    function router() {
+      const hash = window.location.hash || "#/";
+      const app = document.getElementById("app");
+
+      if (hash.startsWith("#/work/jsw-ampstar")) {
+        lastHomeScrollPosition = window.scrollY;
+        renderCaseStudy(app);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.title = "JSW Ampstar Case Study | Shradha Kittur";
+      } else if (hash.startsWith("#/work/asper")) {
+        lastHomeScrollPosition = window.scrollY;
+        renderAsperCaseStudy(app);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.title = "Asper.ai Case Study | Shradha Kittur";
+      } else if (hash.startsWith("#/work/giis")) {
+        lastHomeScrollPosition = window.scrollY;
+        renderGiisCaseStudy(app);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.title = "GIIS User Manuals Case Study | Shradha Kittur";
+      } else {
+        renderHomePage(app);
+        document.title = "Shradha Kittur | Senior Content Writer";
+        
+        if (hash === "#work") {
+          const el = document.getElementById("work");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        } else if (hash === "#experience") {
+          const el = document.getElementById("experience");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        } else if (hash === "#contact") {
+          const el = document.getElementById("contact");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        } else if (lastHomeScrollPosition > 0) {
+          window.scrollTo({ top: lastHomeScrollPosition, behavior: "smooth" });
+        }
+      }
+
+      initCarousels();
+      initScrollReveal();
+    }
+
+    window.addEventListener("hashchange", router);
+    window.addEventListener("DOMContentLoaded", router);
+
+    function renderHomePage(container) {
+      const featuredProjects = PROJECTS.filter(p => p.featured);
+      const filteredProjects = PROJECTS.filter(p => !p.featured && p.category === currentFilter);
+
+      let filterNoteHtml = "";
+      if (currentFilter === "Conversation Design") {
+        filterNoteHtml = '<div class="filter-note">Conversation flows from past work, shared as view-only samples.</div>';
+      }
+
+      container.innerHTML = `
+        <section class="intro-section" id="about">
+          <div class="profile-editorial-card">
+            <div class="profile-editorial-glow"></div>
+            <div class="profile-slot">
+              <img src="image_34911e.jpg" alt="Shradha Kittur portrait" data-step="0" onerror="handleMainPhotoFallback(this)">
+            </div>
+          </div>
+          <div class="intro-content">
+            <div>
+              <h1 class="intro-name">${PROFILE.name}</h1>
+              <div class="intro-designation">${PROFILE.designation}</div>
+              <div class="intro-subline">${PROFILE.subline}</div>
+            </div>
+            <p class="intro-bio">${PROFILE.bio}</p>
+            <div class="intro-actions">
+              <a href="#work" class="btn btn-primary">View my work</a>
+              <a href="mailto:${PROFILE.contactEmail}" class="btn btn-outline">Email me</a>
+            </div>
+            <div class="skills-container" aria-label="Skill tags">
+              ${PROFILE.skills.map(s => `<span class="skill-chip">${s}</span>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section id="work" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Portfolio</div>
+            <h2 class="section-title">Selected Work</h2>
+            <p class="section-subline">End-to-end content strategy, UX writing, conversation design and documentation.</p>
+          </div>
+
+          <!-- FEATURED CASE STUDIES: JSW AMPSTAR & ASPER.AI -->
+          ${currentFilter === "Websites" ? `
+            <div class="featured-container">
+              ${featuredProjects.map(feat => `
+                <div class="featured-card" onclick="window.location.hash='#/work/${feat.id}'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') window.location.hash='#/work/${feat.id}'" aria-label="Open ${feat.title} case study">
+                  <div>
+                    <span class="featured-tag">Featured Case Study</span>
+                    <h3 class="featured-title">${feat.title}</h3>
+                    <p class="featured-summary">${feat.summary}</p>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem;">
+                      <span class="meta-tag">${feat.tag}</span>
+                      <span class="meta-tag">${feat.category}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="btn btn-primary" type="button" tabindex="-1">Read case study</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <div class="filters-bar" role="tablist" aria-label="Filter project categories">
+            ${["Websites", "Conversation Design", "User Manuals"].map(cat => `
+              <button class="filter-chip ${currentFilter === cat ? 'active' : ''}" onclick="setFilter('${cat}')" role="tab" aria-selected="${currentFilter === cat}">${cat}</button>
+            `).join("")}
+          </div>
+
+          ${filterNoteHtml}
+
+          <div class="work-grid">
+            ${filteredProjects.length === 0 ? `
+              <div class="empty-state">Samples coming soon.</div>
+            ` : filteredProjects.map(renderProjectCard).join("")}
+          </div>
+        </section>
+
+        <section id="experience" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Career Path</div>
+            <h2 class="section-title">Experience</h2>
+            <p class="section-subline">Over 7 years shaping product narratives, conversation UX and high-growth content engines.</p>
+          </div>
+
+          <div class="experience-list">
+            ${EXPERIENCE.map(exp => `
+              <div class="experience-card">
+                <div class="exp-header">
+                  <div class="exp-role">${exp.role}</div>
+                  <div class="exp-dates">${exp.dates}</div>
+                </div>
+                <div class="exp-company">${exp.company}</div>
+                ${exp.body ? `<div class="exp-body">${exp.body}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="meta-box">
+            <div class="meta-line"><strong>Education:</strong> ${PROFILE.education}</div>
+            <div class="meta-line"><strong>Languages:</strong> ${PROFILE.languages}</div>
+          </div>
+        </section>
+
+        <section id="contact" class="reveal">
+          <div class="contact-card">
+            <div class="section-kicker">Get In Touch</div>
+            <h2 class="section-title" style="margin-bottom: 0;">Let's discuss content strategy or UX writing.</h2>
+            <p>Always open to conversations about design systems, content architecture and product storytelling.</p>
+            <div class="contact-links">
+              <a href="mailto:${PROFILE.contactEmail}" class="btn btn-primary">${PROFILE.contactEmail}</a>
+              <a href="${PROFILE.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile</a>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjectCard(project) {
+      let isClickable = false;
+      let actionHtml = "";
+      let clickAttr = "";
+
+      if (project.type === "case-study") {
+        isClickable = true;
+        clickAttr = `onclick="window.location.hash='#/work/${project.id}'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') window.location.hash='#/work/${project.id}'"`;
+        actionHtml = `<span style="color: var(--accent); font-weight: 600;">Read case study &rarr;</span>`;
+      } else if (project.type === "link") {
+        if (project.url) {
+          isClickable = true;
+          clickAttr = `onclick="window.open('${project.url}', '_blank', 'noopener,noreferrer')" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') window.open('${project.url}', '_blank', 'noopener,noreferrer')"`;
+          actionHtml = `<span style="color: var(--accent); font-weight: 600;">Visit live site &rarr;</span>`;
+        } else {
+          actionHtml = `<span class="badge-pill">Link coming soon</span>`;
+        }
+      } else if (project.type === "doc") {
+        if (project.url) {
+          isClickable = true;
+          clickAttr = `onclick="window.open('${project.url}', '_blank', 'noopener,noreferrer')" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') window.open('${project.url}', '_blank', 'noopener,noreferrer')"`;
+          actionHtml = `<span style="color: var(--accent); font-weight: 600;">Opens a view-only document &rarr;</span>`;
+        } else {
+          actionHtml = `<span>Opens a view-only document</span> <span class="badge-pill">Link coming soon</span>`;
+        }
+      } else if (project.type === "in-progress") {
+        actionHtml = `<span class="badge-in-progress">In progress</span>`;
+      }
+
+      return `
+        <article class="project-card ${isClickable ? 'clickable' : ''}" ${clickAttr}>
+          <div class="card-thumb">
+            <div class="card-thumb-title">${project.title}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="meta-tag">${project.tag}</span>
+              <span class="meta-tag">${project.category}</span>
+            </div>
+            <p class="card-summary">${project.summary}</p>
+            <div class="card-footer">
+              ${actionHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      const app = document.getElementById("app");
+      renderHomePage(app);
+      initScrollReveal();
+    }
+
+    function renderGiisCaseStudy(container) {
+      const cs = GIIS_CASE_STUDY;
+
+      container.innerHTML = `
+        <div class="case-study-hero">
+          <a href="#work" class="back-link" onclick="currentFilter='User Manuals'; window.location.hash='#work'; return false;">&larr; Back to work</a>
+          <div class="section-kicker">${cs.hero.kicker}</div>
+          <h1 class="cs-headline">${cs.hero.headline}</h1>
+          <p class="cs-intro">${cs.hero.intro}</p>
+
+          <div class="tiles-grid" style="margin-top: 2.5rem;">
+            ${cs.hero.metrics.map(m => `
+              <div class="tile-card" style="text-align: center; padding: 1.75rem 1.5rem;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1.2;">${m.value}</div>
+                <div style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.5rem; font-weight: 600;">${m.label}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <section class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Process</div>
+            <h2 class="section-title">The Documentation Workflow</h2>
+            <p class="section-subline">${cs.hero.intro}</p>
+          </div>
+
+          <div class="process-steps">
+            ${cs.workflow.map(step => `
+              <div class="process-step">
+                <div class="step-number">${step.num}</div>
+                <h3 class="step-title">${step.title}</h3>
+                <p>${step.text}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="reveal" style="padding-top: 1.5rem;">
+          <div class="section-header">
+            <div class="section-kicker">Documentation Sample</div>
+            <h2 class="section-title">Featured Module Manual</h2>
+            <p class="section-subline">A complete look at multi-role procedures, permission thresholds and end-user flows.</p>
+          </div>
+
+          <div class="featured-card" style="cursor: default;">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+                <span class="meta-tag">${cs.sample.module}</span>
+                <span class="meta-tag">${cs.sample.role}</span>
+              </div>
+              <h3 class="featured-title">${cs.sample.title}</h3>
+              <p class="featured-summary">${cs.sample.summary}</p>
+              <div style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-muted);">
+                Published manual covering 490+ verified operational screens and user instructions.
+              </div>
+            </div>
+            <div>
+              <a href="${cs.sample.fileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open complete manual &rarr;</a>
+            </div>
+          </div>
+
+          <div style="margin: 4rem 0 2rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
+            <a href="${cs.sample.fileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open complete manual</a>
+            <a href="#work" class="btn btn-secondary" onclick="currentFilter='User Manuals'; window.location.hash='#work'; return false;">Back to work</a>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAsperCaseStudy(container) {
+      const cs = ASPER_CASE_STUDY;
+
+      container.innerHTML = `
+        <div class="case-study-hero">
+          <a href="#work" class="back-link" onclick="currentFilter='Websites'; window.location.hash='#work'; return false;">&larr; Back to work</a>
+          <div class="section-kicker">${cs.hero.kicker}</div>
+          <h1 class="cs-headline">${cs.hero.headline}</h1>
+          <p class="cs-intro">${cs.hero.intro}</p>
+          <div class="cs-tags">
+            <div><strong>Role:</strong> ${cs.hero.role}</div>
+            <div><strong>Client:</strong> ${cs.hero.client}</div>
+            <div><strong>Domain:</strong> ${cs.hero.domain}</div>
+          </div>
+          <div style="margin-top: 1.75rem;">
+            <a href="${cs.hero.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View live site &rarr;</a>
+          </div>
+        </div>
+
+        <nav class="subnav-sticky" aria-label="Asper case study sections">
+          <div class="subnav-track">
+            <a href="#asper-context" class="subnav-item active">Context</a>
+            <a href="#asper-architecture" class="subnav-item">Architecture</a>
+            <a href="#asper-voice" class="subnav-item">Style Guide</a>
+            <a href="#asper-decisions" class="subnav-item">Decisions</a>
+            <a href="#asper-impact" class="subnav-item">Impact</a>
+          </div>
+        </nav>
+
+        <section id="asper-context" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 1</div>
+            <h2 class="section-title">The Context and the Inherited Challenge</h2>
+          </div>
+          <div class="tiles-grid">
+            ${cs.brief.tiles.map(tile => `
+              <div class="tile-card">
+                <h3 class="tile-title">${tile.title}</h3>
+                <p>${tile.text}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="highlight-note">
+            <strong>My part:</strong> ${cs.brief.highlight}
+          </div>
+        </section>
+
+        <section id="asper-architecture" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 2</div>
+            <h2 class="section-title">Narrative Strategy and Architecture</h2>
+            <p class="section-subline">${cs.narrative.subline}</p>
+          </div>
+          
+          ${renderCarousel("carousel-asper-narrative", cs.narrative.cards.map(card => `
+            <div class="carousel-card">
+              <div class="step-number">${card.num}</div>
+              <h3 class="card-title">${card.title}</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted); font-size: 1.05rem;">
+                ${card.pointers.map(p => `<li>• ${p}</li>`).join("")}
+              </ul>
+              <div class="insight-line">
+                <strong>What it meant for the copy:</strong> ${card.meaning}
+              </div>
+            </div>
+          `).join(""))}
+        </section>
+
+        <section id="asper-voice" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 3</div>
+            <h2 class="section-title">Content Style Guide</h2>
+            <p class="section-subline">${cs.voice.subline}</p>
+          </div>
+
+          ${renderCarousel("carousel-asper-voice", cs.voice.cards.map(card => `
+            <div class="carousel-card">
+              <h3 class="card-title">${card.title}</h3>
+              <p style="font-size: 1.1rem; line-height: 1.65; color: var(--text-muted);">${card.text}</p>
+            </div>
+          `).join(""))}
+          <div style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-muted);">
+            ${cs.voice.caption}
+          </div>
+        </section>
+
+        <section id="asper-decisions" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 4</div>
+            <h2 class="section-title">Decisions on the Page (Homepage Focus)</h2>
+            <p class="section-subline">${cs.decisions.subline}</p>
+          </div>
+
+          <div class="decision-pages-grid">
+            ${renderFullPageCard(cs.decisions.page)}
+          </div>
+        </section>
+
+        <section id="asper-impact" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 5</div>
+            <h2 class="section-title">Intended Impact</h2>
+            <p class="section-subline">${cs.impact.subline}</p>
+          </div>
+          <div class="tiles-grid">
+            ${cs.impact.cards.map(text => `
+              <div class="tile-card">
+                <p style="font-size: 1.15rem; color: var(--text-main);">${text}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="margin: 4rem 0 2rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
+            <a href="${cs.hero.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View live site</a>
+            <a href="#work" class="btn btn-secondary" onclick="currentFilter='Websites'; window.location.hash='#work'; return false;">Back to work</a>
+          </div>
+        </section>
+      `;
+
+      initScrollSpy();
+    }
+
+    function renderCaseStudy(container) {
+      const cs = JSW_CASE_STUDY;
+
+      container.innerHTML = `
+        <div class="case-study-hero">
+          <a href="#work" class="back-link" onclick="currentFilter='Websites'; window.location.hash='#work'; return false;">&larr; Back to work</a>
+          <div class="section-kicker">${cs.hero.kicker}</div>
+          <h1 class="cs-headline">${cs.hero.headline}</h1>
+          <p class="cs-intro">${cs.hero.intro}</p>
+          <div class="cs-tags">
+            <div><strong>Role:</strong> ${cs.hero.role}</div>
+            <div><strong>Studio:</strong> ${cs.hero.studio}</div>
+            <div><strong>Market:</strong> ${cs.hero.market}</div>
+          </div>
+          <div style="margin-top: 1.75rem;">
+            <a href="${cs.hero.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View live site &rarr;</a>
+          </div>
+        </div>
+
+        <nav class="subnav-sticky" aria-label="Case study sections">
+          <div class="subnav-track">
+            <a href="#cs-brief" class="subnav-item active">Brief</a>
+            <a href="#cs-discovery" class="subnav-item">Discovery</a>
+            <a href="#cs-voice" class="subnav-item">Voice</a>
+            <a href="#cs-process" class="subnav-item">Process</a>
+            <a href="#cs-decisions" class="subnav-item">Final designs</a>
+            <a href="#cs-impact" class="subnav-item">Impact</a>
+          </div>
+        </nav>
+
+        <section id="cs-brief" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 1</div>
+            <h2 class="section-title">The Brief</h2>
+          </div>
+          <div class="tiles-grid">
+            ${cs.brief.tiles.map(tile => `
+              <div class="tile-card">
+                <h3 class="tile-title">${tile.title}</h3>
+                <p>${tile.text}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="highlight-note">
+            <strong>My part:</strong> ${cs.brief.highlight}
+          </div>
+        </section>
+
+        <section id="cs-discovery" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 2</div>
+            <h2 class="section-title">What the Discovery Told Us</h2>
+            <p class="section-subline">${cs.discovery.subline}</p>
+          </div>
+          
+          ${renderCarousel("carousel-discovery", cs.discovery.cards.map(card => `
+            <div class="carousel-card">
+              <div class="step-number">${card.num}</div>
+              <h3 class="card-title">${card.title}</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted); font-size: 1.05rem;">
+                ${card.pointers.map(p => `<li>• ${p}</li>`).join("")}
+              </ul>
+              <div class="insight-line">
+                <strong>What it meant for the copy:</strong> ${card.meaning}
+              </div>
+            </div>
+          `).join(""))}
+        </section>
+
+        <section id="cs-voice" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 3</div>
+            <h2 class="section-title">Content Style Guide</h2>
+            <p class="section-subline">${cs.voice.subline}</p>
+          </div>
+
+          ${renderCarousel("carousel-voice", cs.voice.cards.map(card => `
+            <div class="carousel-card">
+              <h3 class="card-title">${card.title}</h3>
+              <p style="font-size: 1.1rem; line-height: 1.65; color: var(--text-muted);">${card.text}</p>
+            </div>
+          `).join(""))}
+          <div style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-muted);">
+            ${cs.voice.caption}
+          </div>
+        </section>
+
+        <section id="cs-process" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 4</div>
+            <h2 class="section-title">How I Worked</h2>
+          </div>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <h3 class="step-title">Absorbed the discovery</h3>
+              <p>studied the objective, five personas, pillars and competitive gaps before writing a word.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <h3 class="step-title">Worked through the voice with the client</h3>
+              <p>brainstormed how each principle should sound on the site.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <h3 class="step-title">Turned strategy into sections</h3>
+              <p>gave every homepage and About section one job to do.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-number">4</div>
+              <h3 class="step-title">Wrote, tested and refined</h3>
+              <p>checked each line against the personas, the pillars and the voice principles.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="cs-decisions" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 5</div>
+            <h2 class="section-title">Decisions on the Page</h2>
+            <p class="section-subline">Strategic takeaways behind the homepage and About Us architecture, with direct links to the live pages.</p>
+          </div>
+
+          <div class="decision-pages-grid">
+            ${cs.fullPages.map(page => renderFullPageCard(page)).join("")}
+          </div>
+        </section>
+
+        <section id="cs-impact" class="reveal">
+          <div class="section-header">
+            <div class="section-kicker">Section 6</div>
+            <h2 class="section-title">Intended Impact</h2>
+            <p class="section-subline">${cs.impact.subline}</p>
+          </div>
+          <div class="tiles-grid">
+            ${cs.impact.cards.map(text => `
+              <div class="tile-card">
+                <p style="font-size: 1.15rem; color: var(--text-main);">${text}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="margin: 4rem 0 2rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
+            <a href="${cs.hero.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View live site</a>
+            <a href="#work" class="btn btn-secondary" onclick="currentFilter='Websites'; window.location.hash='#work'; return false;">Back to work</a>
+          </div>
+        </section>
+      `;
+
+      initScrollSpy();
+    }
+
+    function renderFullPageCard(page) {
+      const tagsHtml = page.tags ? `
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+          ${page.tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}
+        </div>
+      ` : "";
+
+      const targetUrl = page.liveUrl || "#";
+
+      return `
+        <article class="decision-page-card" onclick="window.open('${targetUrl}', '_blank', 'noopener,noreferrer')" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') window.open('${targetUrl}', '_blank', 'noopener,noreferrer')">
+          <div>
+            <h3 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-main);">${page.title}</h3>
+            <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 0.75rem;">${page.subtitle}</p>
+            <div class="insight-line">
+              <strong>The insight:</strong> ${page.insight}
+            </div>
+            ${tagsHtml}
+            <div style="margin-top: 1.25rem;">
+              <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1.2rem;">View full page &rarr;</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCarousel(id, innerCards) {
+      return `
+        <div class="carousel-wrapper" id="${id}">
+          <div class="carousel-outer">
+            <div class="carousel-track" tabindex="0" role="region" aria-label="Horizontal carousel">
+              ${innerCards}
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-buttons">
+              <button class="carousel-btn prev" aria-label="Previous card">&larr;</button>
+              <button class="carousel-btn next" aria-label="Next card">&rarr;</button>
+            </div>
+            <div class="carousel-progress-track">
+              <div class="carousel-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initCarousels() {
+      document.querySelectorAll(".carousel-wrapper").forEach(wrapper => {
+        const track = wrapper.querySelector(".carousel-track");
+        const prevBtn = wrapper.querySelector(".carousel-btn.prev");
+        const nextBtn = wrapper.querySelector(".carousel-btn.next");
+        const bar = wrapper.querySelector(".carousel-progress-bar");
+
+        function updateState() {
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          const current = track.scrollLeft;
+          const progress = maxScroll > 0 ? (current / maxScroll) * 100 : 0;
+          bar.style.width = Math.min(100, Math.max(0, progress)) + "%";
+
+          prevBtn.disabled = current <= 4;
+          nextBtn.disabled = current >= maxScroll - 4;
+        }
+
+        prevBtn.addEventListener("click", () => {
+          const cardWidth = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 24 : 350;
+          track.scrollBy({ left: -cardWidth, behavior: "smooth" });
+        });
+
+        nextBtn.addEventListener("click", () => {
+          const cardWidth = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 24 : 350;
+          track.scrollBy({ left: cardWidth, behavior: "smooth" });
+        });
+
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") {
+            track.scrollBy({ left: -320, behavior: "smooth" });
+          } else if (e.key === "ArrowRight") {
+            track.scrollBy({ left: 320, behavior: "smooth" });
+          }
+        });
+
+        track.addEventListener("scroll", updateState, { passive: true });
+        window.addEventListener("resize", updateState);
+        updateState();
+      });
+    }
+
+    function initScrollSpy() {
+      const links = document.querySelectorAll(".subnav-item");
+      const sections = Array.from(links).map(link => {
+        const targetId = link.getAttribute("href").replace("#", "");
+        return document.getElementById(targetId);
+      }).filter(Boolean);
+
+      function onScroll() {
+        const scrollPosition = window.scrollY + 180;
+        let currentSectionId = "";
+
+        sections.forEach(sec => {
+          if (sec.offsetTop <= scrollPosition) {
+            currentSectionId = sec.id;
+          }
+        });
+
+        links.forEach(link => {
+          if (link.getAttribute("href") === "#" + currentSectionId) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(r => observer.observe(r));
+      } else {
+        reveals.forEach(r => r.classList.add("active"));
+      }
+    }
+  </script>
+</body>
+</html>
